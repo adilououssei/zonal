@@ -1,18 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import {
-  MapPin, Phone, Mail, MessageCircle, Clock, LayoutDashboard
+  MapPin, Phone, Mail, MessageCircle, Clock
 } from 'lucide-react'
 
 // Pied de page du site public : logo, réseaux sociaux, liens utiles, horaires,
 // coordonnées et copyright.
 const Footer = () => {
   const { t } = useTranslation()
-  // Lien discret vers /admin (quasi invisible : text-white/10) affiché seulement
-  // pour un utilisateur déjà repéré comme admin ; les autres visiteurs voient un
-  // lien vers /login à la place, tout aussi discret
-  const isAdmin = localStorage.getItem('zonal_admin') === 'true'
-
   return (
     <footer className="bg-primary-dark text-white pt-16 pb-6">
       <div className="container-custom">
@@ -140,10 +135,6 @@ const Footer = () => {
           <div className="flex items-center gap-6">
             {/* TODO: lien "Politique de confidentialité" pas encore branché vers une vraie page (to="#") */}
             <Link to="#" className="hover:text-primary-light transition-colors">{t('footer.privacy')}</Link>
-            <Link to={isAdmin ? '/admin' : '/login'} className="text-white/10 hover:text-white/40 transition-colors text-xs flex items-center gap-1" aria-label={t('footer.adminAria')}>
-              {isAdmin ? <LayoutDashboard size={10} /> : null}
-              {isAdmin ? t('footer.dashboardLink') : t('footer.adminLink')}
-            </Link>
           </div>
         </div>
         <a
